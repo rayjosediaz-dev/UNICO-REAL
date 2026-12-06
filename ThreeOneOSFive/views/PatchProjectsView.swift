@@ -456,25 +456,27 @@ struct PatchProjectsView: View {
     }
 
     private func externalSectionButtonLabel(_ title: String, isSelected: Bool) -> some View {
-        Text(title)
-            .font(.system(size: 15, weight: .heavy, design: .rounded))
+        // Keep the SwiftUI generic expression small so the Release compiler can type-check it.
+        let textColor: Color = isSelected ? .white : .cyan
+        let fillColor: Color = isSelected ? Color.cyan.opacity(0.88) : Color.black.opacity(0.30)
+        let borderColor: Color = Color.white.opacity(isSelected ? 0.35 : 0.24)
+
+        let styledText = Text(title)
+            .font(Font.system(size: 15, weight: .heavy, design: .rounded))
             .tracking(0.8)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .foregroundColor(isSelected ? Color.white : Color.cyan)
+            .foregroundColor(textColor)
+
+        let sizedText = styledText
             .padding(.horizontal, 6)
             .frame(maxWidth: .infinity)
             .frame(height: 56)
-            .background(
-                isSelected ? Color.cyan.opacity(0.88) : Color.black.opacity(0.30)
-            )
+
+        return sizedText
+            .background(fillColor)
             .clipShape(Capsule())
-            .overlay(
-                Capsule().stroke(
-                    isSelected ? Color.white.opacity(0.35) : Color.white.opacity(0.24),
-                    lineWidth: 1.4
-                )
-            )
+            .overlay(Capsule().stroke(borderColor, lineWidth: 1.4))
     }
 
     private var hologramaAzulAvatarSlot: some View {

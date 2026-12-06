@@ -1,0 +1,17 @@
+PANTHER - PROYECTO COMPLETO CONECTADO A LA API DE KEYS
+
+Este ZIP contiene el proyecto completo de Xcode (ThreeOneOSFive.xcodeproj en la raíz)
+con App.swift e Info.plist ya conectados al panel de keys.
+
+Cómo compilar en GitHub Actions:
+1. Borra del repositorio el ZIP anterior (panther-conexion-ios.zip): solo traía 3 archivos.
+2. Sube este ZIP (debe ser el único .zip del repositorio) o, mejor, sube su contenido.
+3. Ejecuta el workflow. Ahora encontrará ThreeOneOSFive.xcodeproj y el esquema 3105.
+
+Servidor: https://project--0895cfbb-d9d3-4b36-b55d-647c50d0133c.lovable.app
+POST /api/public/activate
+JSON: {"key":"TU_KEY","device_id":"IDENTIFICADOR_DEL_IPHONE"}
+
+Se eliminó el acceso local que evitaba validar una key. El tiempo que sumes o quites
+en el panel se aplica cuando el iPhone vuelve a validar con conexión.
+La IPA resultante sale sin firmar: hay que firmarla para instalarla.

@@ -440,24 +440,41 @@ struct PatchProjectsView: View {
     }
 
     private func externalSectionButton(_ title: String) -> some View {
-        let selected = selectedExternalSection == title
-        return Button {
-            withAnimation(.easeInOut(duration: 0.18)) {
-                selectedExternalSection = title
+        let isSelected = selectedExternalSection == title
+
+        return Button(
+            action: {
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    selectedExternalSection = title
+                }
+            },
+            label: {
+                externalSectionButtonLabel(title, isSelected: isSelected)
             }
-        } label: {
-            Text(title)
-                .font(.system(size: 15, weight: .heavy, design: .rounded))
-                .tracking(0.8)
-                .lineLimit(1).minimumScaleFactor(0.6)
-                .foregroundStyle(selected ? Color.white : Color.cyan)
-                .padding(.horizontal, 6)
-                .frame(maxWidth: .infinity)
-                .frame(height: 56)
-                .background(selected ? Color.cyan.opacity(0.88) : Color.black.opacity(0.30), in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.white.opacity(0.35) : Color.white.opacity(0.24), lineWidth: 1.4))
-        }
-        .buttonStyle(.plain)
+        )
+        .buttonStyle(PlainButtonStyle())
+    }
+
+    private func externalSectionButtonLabel(_ title: String, isSelected: Bool) -> some View {
+        Text(title)
+            .font(.system(size: 15, weight: .heavy, design: .rounded))
+            .tracking(0.8)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .foregroundColor(isSelected ? Color.white : Color.cyan)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity)
+            .frame(height: 56)
+            .background(
+                isSelected ? Color.cyan.opacity(0.88) : Color.black.opacity(0.30)
+            )
+            .clipShape(Capsule())
+            .overlay(
+                Capsule().stroke(
+                    isSelected ? Color.white.opacity(0.35) : Color.white.opacity(0.24),
+                    lineWidth: 1.4
+                )
+            )
     }
 
     private var hologramaAzulAvatarSlot: some View {
